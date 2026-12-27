@@ -1,0 +1,8 @@
+step,rows_affected,rows_before,rows_after
+City spellings fixed,102359,340249,340249
+UTC timestamps converted to IST,102224,340249,340249
+Duplicate rows removed,3702,340249,336547
+Test orders removed,900,336547,335647
+Refunds linked to orders,10005,335647,335647
+Cancelled orders excluded from metrics,8661,335647,326986
+Refund rows moved onto their orders,10005,326986,316981

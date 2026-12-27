@@ -1,0 +1,44 @@
+no,question,answer,query
+1,Delivered orders after cleaning,316981,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = len(df)"
+2,Net GMV by city since launch (Rs),"Bengaluru: 32,123,771.74; Mumbai: 29,164,027.49; Gurugram: 17,017,372.66; Hyderabad: 16,815,852.52","post = df[df.since_launch]
+night = post[post.period == 'night']
+result = post.assign(net=post.gmv - post.refund).groupby('city').net.sum().sort_values(ascending=False).round(2)"
+3,Night share of orders (%),16.89,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = round(len(night) / len(post) * 100, 2)"
+4,"Average order value, day and night (Rs)",day: 575.30; night: 475.08,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = post.groupby('period').gmv.mean().round(2)"
+5,"On-time, day and night (%)",day: 66.58; night: 80.31,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = (post.groupby('period').on_time.mean() * 100).round(2)"
+6,Contribution margin per order (Rs),day: 97.17; night: -21.52,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = post.groupby('period').margin.mean().round(2)"
+7,City with most negative night margin per order (Rs),Hyderabad: -52.14,"post = df[df.since_launch]
+night = post[post.period == 'night']
+by_city = night.groupby('city').margin.mean()
+result = f'{by_city.idxmin()}: {by_city.min():.2f}'"
+8,Night repeat rate (%),85.72,"post = df[df.since_launch]
+night = post[post.period == 'night']
+per_user = night.groupby('customer_id').size()
+result = round((per_user >= 2).mean() * 100, 2)"
+9,"Refund rate, day and night (%)",day: 1.81; night: 2.72,"post = df[df.since_launch]
+night = post[post.period == 'night']
+g = post.groupby('period')[['refund', 'gmv']].sum()
+result = (g.refund / g.gmv * 100).round(2)"
+10,Duplicate order rows removed,3702,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = int(raw.duplicated(['order_id', 'status']).sum())"
+11,Raw rows stamped in UTC,102224,"post = df[df.since_launch]
+night = post[post.period == 'night']
+result = int(raw.created_at.str.endswith('Z').sum())"
+12,"Night orders per assigned user, and lift",free_delivery: 0.7467; control: 0.6501; lift: 14.85%,"post = df[df.since_launch]
+night = post[post.period == 'night']
+assigned = users.experiment_group.value_counts()
+orders = night.experiment_group.value_counts()
+rate = orders / assigned
+lift = (rate['free_delivery'] / rate['control'] - 1) * 100
+result = f""free_delivery: {rate['free_delivery']:.4f}; control: {rate['control']:.4f}; lift: {lift:.2f}%"""

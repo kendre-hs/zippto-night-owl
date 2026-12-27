@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+MASTER_PROMPT.md
+check_env.py
+*.zip
+
+MASTER_PROMPT.md
+check_env.py
+*.zip
