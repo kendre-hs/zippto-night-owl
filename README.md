@@ -19,3 +19,7 @@ Raw data goes in `data/raw/`.
 ## Deliverables
 - Report with CFO memo: `report/Zippto_Night_Owl_Report.pdf` (rebuild: `pip install reportlab`, then `python src/make_report.py`)
 - Notebook: `notebooks/analysis.ipynb`
+
+## Links
+- Live dashboard: https://zippto-night-owl-kendre-hs.streamlit.app/
+- Report: https://github.com/kendre-hs/zippto-night-owl/blob/main/report/Zippto_Night_Owl_Report.pdf
