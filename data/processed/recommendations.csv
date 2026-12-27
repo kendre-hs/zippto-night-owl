@@ -1,0 +1,6 @@
+No,Recommendation,Why,How to measure
+1,End free delivery at night.,"The extra orders faded away by week 16, and each night order earned less.",Night margin per order
+2,Give every night store a volume target of about 37 orders a night. Trial fewer night stores where it is missed.,Hyderabad and Gurugram reach only about 21 to 22 even in our best estimate.,Orders per store per night
+3,Test a small night fee increase or a minimum basket on a random group first.,Night orders are about Rs 100 smaller than day orders.,"Margin, order count and repeat rate"
+4,"Find out why night orders are refunded more often, then fix the main causes.",Night refunds are 2.72% of sales against 1.81% in the day.,Night refund rate
+5,Review night rider shifts and try grouping nearby orders.,A rider costs Rs 58 per order at night against about Rs 35 in the day.,Rider cost and on-time rate

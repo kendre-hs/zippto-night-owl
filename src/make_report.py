@@ -88,7 +88,30 @@ para("Stay in Bengaluru and Mumbai only if night margin after refunds reaches ze
      "Test a higher night fee or a minimum basket with a new randomised experiment.")
 story.append(PageBreak())
 
-h("1. Data quality")
+h("Contents")
+para("CFO memo (page 1); 1. Problem; 2. Data and approach; 3. Findings; 4. Recommendations; "
+     "Appendices A to E: data quality, unit economics, experiment, 12 questions, AI judgment.")
+h("1. The problem")
+para("Zippto, a 10-minute grocery app, started delivering from midnight to 4 AM in 4 cities and "
+     "waived the delivery fee for a random half of users. Finance believes nights lose money. "
+     "Growth believes nights build a customer habit. This report tests both views.")
+h("2. Data and approach")
+para("We used 16 weeks of orders (340,249 raw rows), customers, stores, riders, the experiment "
+     "groups and the cost sheet. Steps: clean the data, calculate the profit on each order, "
+     "compare day with night and city with city, test the free delivery experiment, then decide.")
+h("3. Findings")
+bullets(["Each night order loses Rs 21.52; each day order earns Rs 97.17.",
+         "Hyderabad and Gurugram lose the most: they have too few night orders per store.",
+         "Free delivery added night orders at first, but the extra faded to about zero.",
+         "We found no clear sign that night delivery made people order more in the day.",
+         "Night delivery was on time more often than day delivery (80% against 67%)."])
+h("4. Recommendations")
+rec = pd.read_csv(OUT / "recommendations.csv")
+table([list(rec.columns)] + rec.astype(str).values.tolist(), [25, 190, 170, 90])
+para("These are proposals to test. Review after 8 weeks using night margin after refunds.")
+story.append(PageBreak())
+
+h("Appendix A. Data quality")
 log = pd.read_csv(OUT / "cleaning_log.csv")
 table([["Step", "Rows affected", "Rows before", "Rows after"]] +
       [[r.step, f"{r.rows_affected:,}", f"{r.rows_before:,}", f"{r.rows_after:,}"]
@@ -97,7 +120,7 @@ para("Fixes: city text stripped, lowercased and mapped to 4 names; legacy_pos (U
      "to IST; one row kept per order_id and status; is_test rows dropped; the -R suffix removed "
      "to link refunds. Duplicates are removed before test orders so that all copies are counted.")
 
-h("2. Unit economics (since launch)")
+h("Appendix B. Unit economics (since launch)")
 para("Margin = 22% x (GMV - discount) + delivery fee - rider cost - Rs 7 packaging - night store "
      "cost. Rs 2,300 per store-night is shared over that store-night's orders.")
 pivot = post.pivot_table(index="city", columns="hour_band", values="margin", aggfunc="mean")
@@ -105,7 +128,7 @@ table([["City (Rs per order)"] + list(pivot.columns)] +
       [[c] + [f"{v:.2f}" for v in row] for c, row in pivot.iterrows()])
 para("No delivered orders fall between 04:00 and 06:00. Night orders are not margin-positive.")
 
-h("3. Experiment: free delivery against control")
+h("Appendix C. Experiment: free delivery against control")
 para("Randomisation: group split p = 0.341, city mix p = 0.492, signup date p = 0.021 (means "
      "about 3 days apart). Orders, GMV and AOV before launch show no significant difference. "
      "95% ranges come from bootstrapping customers.")
@@ -119,14 +142,14 @@ para("AOV and margin per order compare only users who ordered, so they are not p
      "effects. Novelty: the weekly lift fell about 4.3 points per week (p = 0.002). Night users' "
      "day orders moved from 3.454 to 3.439 per user; other users from 3.399 to 3.437.")
 
-h("4. The 12 questions")
+h("Appendix D. The 12 questions")
 ans = pd.read_csv(OUT / "answers.csv")
 table([["No", "Question", "Answer"]] +
       [[r.no, r.question, r.answer] for r in ans.itertuples()], [28, 190, 240])
 para("The query for each answer is in src/questions.py and in data/processed/answers.csv. "
      "A refund takes the date and hour of its original order.")
 
-h("5. AI judgment")
+h("Appendix E. AI judgment")
 bullets([
     "Where AI helped: an AI assistant (Claude) drafted the plan, the pandas code, the dashboard "
     "and this report.",

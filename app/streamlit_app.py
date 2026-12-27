@@ -64,8 +64,8 @@ if view.empty:
     st.warning("No orders match these filters.")
     st.stop()
 
-overview, economics, experiment, drill, quality, answers = st.tabs(
-    ["Overview", "Unit economics", "Experiment", "Drill-down", "Data quality", "12 questions"])
+overview, economics, experiment, drill, quality, answers, advice = st.tabs(
+    ["Overview", "Unit economics", "Experiment", "Drill-down", "Data quality", "12 questions", "Recommendations"])
 
 with overview:
     per_customer = view.groupby("customer_id").size()
@@ -94,6 +94,17 @@ with overview:
                       labels={"week": "Week", y: "", "period": ""})
         fig.update_yaxes(rangemode="tozero")
         column.plotly_chart(fig)
+
+with advice:
+    st.caption("Based on all cities since launch. The sidebar filters do not apply.")
+    st.subheader("What we recommend")
+    for r in load_csv("recommendations.csv").to_dict("records"):
+        with st.container(border=True):
+            st.markdown(f"**{r['No']}. {r['Recommendation']}**")
+            st.write(f"Why: {r['Why']}")
+            st.caption(f"Track: {r['How to measure']}")
+    st.info("Review after 8 weeks. Keep nights in Bengaluru and Mumbai only if night margin "
+            "after refunds reaches zero or better. These are proposals to test, not guarantees.")
 
 with economics:
     means = view[["gmv", "discount", "delivery_fee", "net_revenue", "rider_cost",
